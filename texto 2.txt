@@ -1,0 +1,51 @@
+LABORATÓRIO 1 — INTELIGÊNCIA ARTIFICIAL APLICADA À DEFESA CIBERNÉTICA
+1. Apresentação
+Projeto desenvolvido como atividade prática do curso Inteligência Artificial Aplicada à Defesa Cibernética. O objetivo foi utilizar Python e aprendizado de máquina para analisar registros sintéticos de autenticação e identificar comportamentos estatisticamente anormais, em uma prática introdutória relacionada à análise de segurança em um ambiente SOC (Security Operations Center).
+2. Objetivos
+	●	Gerar uma base sintética de eventos de autenticação.
+	●	Analisar padrões de acesso de contas.
+	●	Extrair atributos relevantes para segurança cibernética.
+	●	Aplicar aprendizado de máquina na identificação de anomalias.
+	●	Organizar resultados para apoiar a investigação de alertas.
+3. Tecnologias utilizadas
+	●	Python 3.14
+	●	PyCharm
+	●	Pandas
+	●	NumPy
+	●	Scikit-learn
+	●	Isolation Forest
+	●	KQL (Kusto Query Language)
+4. Desenvolvimento do laboratório
+Etapa 1 — Geração dos registros
+Foi desenvolvido um script em Python para gerar uma base sintética com 23.324 eventos de autenticação, 302 contas e 340 destinos possíveis. Os registros incluem autenticações bem-sucedidas e malsucedidas, endereços IP e tipos de logon.
+Etapa 2 — Extração de atributos
+Com Pandas, foram calculadas características por conta: total de logons, quantidade de falhas, número de IPs diferentes, quantidade de dispositivos acessados e horário médio dos registros.
+Etapa 3 — Detecção de anomalias
+Foi utilizado o algoritmo Isolation Forest, da biblioteca Scikit-learn. O modelo analisou os atributos das contas e classificou os comportamentos como normais ou suspeitos.
+Etapa 4 — Priorização
+Os registros classificados como suspeitos foram organizados de acordo com a quantidade de falhas de autenticação. Foi gerado um arquivo com os alertas selecionados para análise.
+Etapa 5 — Consulta KQL
+Foi elaborada uma consulta KQL para identificar contas com cinco ou mais falhas de autenticação no mesmo dispositivo nas últimas 24 horas. A consulta foi documentada, mas não executada em um ambiente Microsoft Defender.
+5. Resultados obtidos
+Na execução realizada, foram obtidos os seguintes resultados:
+Indicador                               Resultado
+￼
+Eventos gerados                            23.324 Contas analisadas                             302 Contas classificadas como normais             286 Contas classificadas como suspeitas            16
+O resultado representa a classificação estatística produzida pelo modelo sobre os dados sintéticos.
+6. Arquivos do projeto
+	●	gera_logons.py — geração dos eventos.
+	●	atributos.py — extração de atributos.
+	●	modelos.py — aplicação do Isolation Forest.
+	●	orcamento.py — priorização dos alertas.
+	●	consultas.kql — consulta de investigação.
+	●	logons.csv — base sintética de eventos.
+	●	atributos.csv — atributos calculados.
+	●	alertas_ia.csv — classificação do modelo.
+	●	alertas_prioritarios.csv — alertas selecionados.
+	●	relatorio.md — relatório do laboratório.
+7. Limitações
+Os registros utilizados são sintéticos e não representam incidentes reais. Uma anomalia estatística não significa necessariamente um ataque; os resultados precisam de investigação e validação humana.
+Os cenários específicos de Password Spray, força bruta, movimento lateral e RDP incomum ainda não foram implementados nesta versão.
+8. Conclusão
+O laboratório proporcionou uma experiência prática com geração e manipulação de dados, engenharia de atributos, aprendizado de máquina e identificação de comportamentos anormais. A atividade também permitiu conhecer a aplicação de Python e KQL em tarefas relacionadas à análise de segurança cibernética e à rotina de um SOC.
+Projeto educacional — Laboratório 1.
